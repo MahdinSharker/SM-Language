@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SM-STUDIO v22.0 | 4-WAY MOVEMENT</title>
+    <style>
+        :root { --neon: #00ff95; --dark: #000; }
+        body { background: var(--dark); color: white; font-family: sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        .header { background: #111; padding: 15px; border-bottom: 2px solid var(--neon); display: flex; justify-content: space-between; }
+        .main { display: flex; flex: 1; overflow: hidden; }
+        #editor { width: 35%; background: #050505; color: var(--neon); border: none; padding: 20px; font-family: monospace; font-size: 16px; outline: none; border-right: 1px solid #333; resize: none; }
+        #app-preview { width: 65%; background: white; color: black; padding: 30px; overflow-y: auto; position: relative; }
+        .footer { background: #111; padding: 15px; display: flex; justify-content: center; gap: 10px; }
+        button { padding: 10px 20px; cursor: pointer; font-weight: bold; border-radius: 5px; border: none; text-transform: uppercase; }
+        .run-btn { background: var(--neon); color: black; }
+        .boom-btn { background: #ff0055; color: white; }
+        
+        /* SM Components */
+        .sm-title { font-size: 32px; font-weight: bold; border-left: 5px solid var(--neon); padding-left: 10px; margin-bottom: 15px; }
+        .game-obj { width: 45px; height: 45px; position: absolute; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        .chat-box { height: 150px; border: 1px solid #ddd; overflow-y: auto; background: #f9f9f9; padding: 10px; margin-bottom: 10px; border-radius: 8px; }
+        .msg-ai { background: #eef; padding: 8px; border-radius: 8px; margin: 5px 0; border: 1px solid #ccd; width: fit-content; }
+        .calc-disp { background: #222; color: var(--neon); font-size: 28px; text-align: right; padding: 10px; border-radius: 5px; margin-bottom: 10px; font-family: monospace; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .calc-btn { background: #eee; padding: 15px; text-align: center; border-radius: 5px; cursor: pointer; color: black; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div style="font-weight:bold;">SM-STUDIO <span style="color:var(--neon)">v22.0</span></div>
+    <div style="font-size:12px;">ARCHITECT: SM MAHDIN SHARKER</div>
+</div>
+
+<div class="main">
+    <textarea id="editor" spellcheck="false">
+Create Title: "SM PRO GAME"
+say: "Use the buttons below to move the Hero in 4 directions!"
+
+Create AI: "Welcome to v22.0!"
+Learn: "creator" -> "SM Mahdin Sharker built this engine."
+
+Spawn Player: "Hero" at 100,400
+
+Move Button: "UP" act Hero,up
+Move Button: "DOWN" act Hero,down
+Move Button: "RIGHT" act Hero,right
+Move Button: "LEFT" act Hero,left
+
+Create Calc: "SM Calculator"
+    </textarea>
+    <div id="app-preview"></div>
+</div>
+
+<div class="footer">
+    <button class="run-btn" onclick="runSM()">▶ COMPILE & RUN</button>
+    <button class="boom-btn" onclick="exportSM()">💥 EXPORT</button>
+</div>
+
+<script>
+    var aiMem = {};
+    var cVal = "";
+
+    function runSM() {
+        var screen = document.getElementById('app-preview');
+        var code = document.getElementById('editor').value;
+        screen.innerHTML = ""; aiMem = {}; cVal = "";
+
+        var lines = code.split('\n');
+        for(var i=0; i<lines.length; i++) {
+            var cmd = lines[i].trim();
+            if(!cmd || cmd.indexOf('//') === 0) continue;
+
+            var val = (cmd.match(/"([^"]*)"/) || ["",""])[1];
+
+            if(cmd.indexOf('Create Title:') === 0) {
+                screen.innerHTML += '<div class="sm-title">' + val + '</div>';
+            }
+            else if(cmd.indexOf('say:') === 0) {
+                screen.innerHTML += '<p>' + val + '</p>';
+            }
+            else if(cmd.indexOf('Create AI:') === 0) {
+                screen.innerHTML += '<div style="border:1px solid #ddd; padding:10px; margin:10px 0; border-radius:10px;">' +
+                    '<div class="chat-box" id="sm_cb"><div class="msg-ai">' + val + '</div></div>' +
+                    '<input id="sm_ci" style="width:70%; padding:5px;"> <button onclick="askSM()">ASK</button></div>';
+            }
+            else if(cmd.indexOf('Learn:') === 0) {
+                var q = cmd.match(/"([^"]*)"/g);
+                if(q && q.length >= 2) aiMem[q[0].replace(/"/g,'').toLowerCase()] = q[1].replace(/"/g,'');
+            }
+            else if(cmd.indexOf('Spawn Player:') === 0) {
+                var pos = cmd.split('at')[1].split(',');
+                var p = document.createElement('div');
+                p.id = val; p.className = "game-obj";
+                p.style.left = pos[0].trim() + "px";
+                p.style.top = pos[1].trim() + "px";
+                p.style.background = "#007bff";
+                p.innerHTML = val[0];
+                screen.appendChild(p);
+            }
+            else if(cmd.indexOf('Move Button:') === 0) {
+                var act = cmd.split('act')[1].trim().split(',');
+                var b = document.createElement('button');
+                b.innerHTML = val; b.style = "margin:5px; background:black; color:white;";
+                
+                // FIXED 4-WAY LOGIC
+                (function(target, dir) {
+                    b.onclick = function() {
+                        var obj = document.getElementById(target);
+                        if(!obj) return;
+                        var t = parseInt(obj.style.top) || 0;
+                        var l = parseInt(obj.style.left) || 0;
+                        if(dir === 'up') obj.style.top = (t - 40) + "px";
+                        if(dir === 'down') obj.style.top = (t + 40) + "px";
+                        if(dir === 'left') obj.style.left = (l - 40) + "px";
+                        if(dir === 'right') obj.style.left = (l + 40) + "px";
+                    };
+                })(act[0].trim(), act[1].trim());
+                
+                screen.appendChild(b);
+            }
+            else if(cmd.indexOf('Create Calc:') === 0) {
+                screen.innerHTML += '<div style="background:#eee; padding:15px; width:220px; border-radius:10px;">' +
+                    '<div class="calc-disp" id="sm_cd">0</div><div class="calc-grid" id="sm_cg"></div></div>';
+                setTimeout(buildCalc, 50);
+            }
+        }
+    }
+
+    function askSM() {
+        var i = document.getElementById('sm_ci'); var b = document.getElementById('sm_cb');
+        var q = i.value.toLowerCase();
+        var res = "Mahdin Hasn't taught me that.";
+        for(var k in aiMem) { if(q.indexOf(k) !== -1) res = aiMem[k]; }
+        b.innerHTML += '<div style="text-align:right; color:blue;">' + i.value + '</div>';
+        b.innerHTML += '<div class="msg-ai">' + res + '</div>';
+        b.scrollTop = b.scrollHeight; i.value = "";
+    }
+
+    function buildCalc() {
+        var g = document.getElementById('sm_cg'); if(!g) return;
+        var keys = ["7","8","9","/", "4","5","6","*", "1","2","3","-", "C","0","=","+"];
+        g.innerHTML = "";
+        keys.forEach(function(k){
+            var d = document.createElement('div'); d.className = "calc-btn"; d.innerHTML = k;
+            d.onclick = function() {
+                var s = document.getElementById('sm_cd');
+                if(k === 'C') { cVal = ""; s.innerHTML = "0"; }
+                else if(k === '=') { try { cVal = eval(cVal).toString(); s.innerHTML = cVal; } catch(e){ s.innerHTML = "ERR"; } }
+                else { cVal += k; s.innerHTML = cVal; }
+            };
+            g.appendChild(d);
+        });
+    }
+
+    function exportSM() {
+        var content = document.getElementById('app-preview').innerHTML;
+        var style = document.querySelector('style').innerHTML;
+        var final = '<html><head><style>' + style + '</style></head><body>' + content + '</body></html>';
+        var blob = new Blob([final], {type:'text/html'});
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "SM_Project.html"; a.click();
+    }
+</script>
+</body>
+</html>
