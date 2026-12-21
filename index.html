@@ -1,219 +1,173 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050914">
-<title>SM STUDIO v24.0 PRO MAX</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>SM STUDIO v25.0</title>
 <style>
 :root{
- --bg:#050914;--panel:#0c1525;--panel2:#111e31;
- --green:#20f58a;--blue:#398cff;--purple:#9b65ff;
- --red:#ff3868;--text:#f5f7ff;--muted:#8c9bb5;
- --border:#24334b;
+ --bg:#090d18;--panel:#111827;--panel2:#151f30;--panel3:#1b2940;
+ --line:#26364e;--text:#edf3ff;--muted:#8fa1bb;
+ --green:#39e69a;--blue:#579cff;--purple:#a987ff;
+ --red:#ff607d;--yellow:#ffd36a;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(circle at 50% 0,#17254b,transparent 45%),var(--bg);
- color:var(--text);font-family:system-ui,Arial,sans-serif;
- min-height:100vh;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible,textarea:focus-visible{
- outline:2px solid var(--green);outline-offset:2px
-}
-.app{max-width:1600px;margin:auto;min-height:100vh}
-header{
- display:flex;align-items:center;justify-content:space-between;
- padding:14px 20px;background:#080e1b;
- border-bottom:1px solid var(--border);gap:12px;
- position:sticky;top:0;z-index:10;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0c1220;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;gap:15px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{
- width:48px;height:48px;border:2px solid var(--green);
- color:var(--green);border-radius:13px;display:grid;
- place-items:center;font-weight:1000;font-size:22px;
- box-shadow:0 0 18px #20f58a44
-}
-.brand h1{font-size:22px;margin:0}
-.version{font-size:11px;color:var(--green);background:#103b2a;padding:4px 7px;border-radius:5px}
-.sub{font-size:9px;letter-spacing:3px;color:var(--muted)}
-.architect{font-size:11px;color:var(--muted);text-align:right}
-.toolbar{
- display:flex;align-items:center;justify-content:space-between;
- padding:10px 18px;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px
-}
-.live{color:var(--green);background:#103526;padding:5px 10px;border-radius:20px}
-.main{
- display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.3fr);
- gap:15px;padding:0 15px 15px
-}
-.panel{
- background:linear-gradient(145deg,#101b2d,#080f1c);
- border:1px solid var(--border);border-radius:14px;
- overflow:hidden;min-width:0
-}
-.panel-head{
- padding:13px 15px;border-bottom:1px solid var(--border);
- display:flex;justify-content:space-between;align-items:center;
- font-weight:800;font-size:13px
-}
-.green{color:var(--green)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#39e69a,#168bba);color:#06140f;display:grid;place-items:center;font-weight:1000;font-size:19px;box-shadow:0 0 25px #39e69a25}
+.brand-name{font-size:18px;font-weight:900;letter-spacing:.4px}
+.version{font-size:10px;color:var(--green);background:#123b30;padding:4px 7px;border-radius:5px;margin-left:5px}
+.brand-sub{font-size:9px;letter-spacing:2.2px;color:var(--muted);margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.status-pill{font-size:11px;color:var(--green);background:#123629;border:1px solid #245b46;border-radius:20px;padding:7px 11px}
+.btn{border:1px solid var(--line);background:var(--panel3);color:var(--text);border-radius:8px;padding:9px 13px;font-size:12px;font-weight:750}
+.btn:hover{filter:brightness(1.2)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#07150f}
+.btn.blue{background:#214b83;border-color:#376bb0}
+.btn.danger{color:#ff8ca0}
+.workspace{display:grid;grid-template-columns:210px minmax(330px,1fr) minmax(390px,1.12fr);gap:12px;padding:13px;flex:1;min-height:0}
+.sidebar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+.sidebar{display:flex;flex-direction:column}
+.side-section{padding:17px 12px 8px;font-size:9px;letter-spacing:1.7px;color:#70839f;font-weight:900}
+.nav{display:flex;align-items:center;gap:10px;padding:11px 13px;margin:2px 8px;border-radius:8px;color:#aab9ce;font-size:12px;cursor:pointer}
+.nav:hover,.nav.active{background:#1b2d42;color:var(--green)}
+.nav-icon{width:19px;text-align:center;font-size:15px}
+.project-card{margin:auto 10px 12px;background:#17243a;border:1px solid var(--line);border-radius:9px;padding:12px}
+.project-card small{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}
+.project-card strong{font-size:12px;overflow-wrap:anywhere}
+.project-card p{font-size:10px;color:var(--muted);margin:8px 0 0}
+.center,.right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px;font-weight:850}
+.panel-head small{font-size:10px;color:var(--muted);font-weight:500}
 .panel-body{padding:13px}
-.editor-wrap{
- display:flex;background:#050a13;border:1px solid #25364d;
- border-radius:9px;overflow:hidden;min-height:390px
-}
-.numbers{
- flex:0 0 34px;padding:12px 6px;text-align:right;
- color:#53627a;font:12px/24px monospace;
- white-space:pre;overflow:hidden
-}
-#editor{
- min-width:0;flex:1;min-height:390px;resize:vertical;
- border:0;outline:0;background:transparent;color:#8bffc0;
- padding:12px;font:13px/24px monospace;tab-size:2;
- white-space:pre;overflow:auto
-}
-.editor-footer{font-size:11px;color:var(--muted);margin-top:10px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tab{
- padding:8px 12px;background:#17243a;border:1px solid var(--border);
- color:#b8c8dc;border-radius:7px;font-size:11px
-}
-.tab.active{background:#10432f;color:var(--green);border-color:#20875b}
-.preview-head{
- display:flex;justify-content:space-between;align-items:center;
- gap:8px;margin-bottom:10px;font-weight:800
-}
-canvas{
- width:100%;height:auto;aspect-ratio:16/9;display:block;
- background:#398c39;border-radius:9px;image-rendering:pixelated;
- touch-action:manipulation
-}
-.canvas-wrap{padding:7px;background:#050d18;border:1px solid var(--border);border-radius:12px}
-.game-info{
- display:flex;justify-content:space-between;align-items:center;
- background:#101d30;padding:12px;border-radius:9px;margin-top:10px;
- gap:10px;font-size:12px
-}
-.coords{color:var(--green);font-family:monospace}
-.scene-tools{
- display:flex;gap:6px;flex-wrap:wrap;margin:12px 0
-}
-.tool{
- padding:8px 10px;background:#17243a;color:#dbe6f8;
- border:1px solid var(--border);border-radius:7px;font-size:11px
-}
-.tool.active{border-color:var(--green);color:var(--green);background:#103526}
-.controls{
- display:flex;justify-content:space-around;align-items:center;
- gap:12px;margin-top:14px
-}
-.dpad{
- display:grid;grid-template-columns:repeat(3,48px);
- grid-template-rows:repeat(3,45px);gap:4px
-}
-.dir{
- background:#172b49;border:1px solid #486b9a;color:white;
- border-radius:9px;font-size:19px
-}
-.dir:active{background:#126044}
-.up{grid-area:1/2}.left{grid-area:2/1}
-.right{grid-area:2/3}.down{grid-area:3/2}
-.action{
- width:60px;height:60px;border-radius:50%;
- color:white;background:#152c4b;border:2px solid #369cff;
- box-shadow:0 0 15px #369cff44
-}
-.action.jump{border-color:#00d8d0}
-.output{
- margin-top:12px;padding:12px;border:1px solid var(--border);
- border-radius:9px;background:#0b1625
-}
-.output h3{font-size:13px;margin:0 0 9px}
-.title-output{font-size:25px;font-weight:900;border-left:4px solid var(--green);padding-left:10px;margin:14px 0}
-.chat{height:120px;overflow:auto;background:#060d19;padding:8px;border-radius:7px;font-size:12px}
-.ai{padding:8px;background:#173328;color:#a3ffcc;border-radius:7px;margin:5px 0;width:fit-content;max-width:90%;overflow-wrap:anywhere}
-.user{padding:8px;background:#19345a;border-radius:7px;margin:5px 0 5px auto;width:fit-content;max-width:90%;overflow-wrap:anywhere}
-.chat-row{display:flex;gap:6px;margin-top:8px}
-.chat-row input{flex:1;min-width:0;background:#070e19;color:white;border:1px solid var(--border);padding:9px;border-radius:7px}
-.calc{max-width:280px;background:#111d30;padding:10px;border-radius:10px}
-.calc-display{background:#030811;color:var(--green);font:22px monospace;padding:13px;text-align:right;overflow-wrap:anywhere;margin-bottom:8px}
+.editor-panel{flex:1;display:flex;flex-direction:column;min-height:510px}
+.editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.editor-toolbar span{font-size:10px;color:var(--muted)}
+.editor-wrap{display:flex;flex:1;min-height:350px;background:#080d16;border:1px solid #293b54;border-radius:9px;overflow:hidden}
+.line-numbers{width:39px;flex-shrink:0;padding:13px 8px;text-align:right;color:#52647f;font:12px/23px monospace;white-space:pre;overflow:hidden;user-select:none}
+#editor{width:100%;min-width:0;resize:vertical;border:0;outline:0;background:transparent;color:#a7f5c9;padding:13px 10px;font:12px/23px "Cascadia Code",Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}
+.editor-foot{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-top:10px}
+.examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.example{font-size:10px;padding:7px 9px;border-radius:6px;border:1px solid var(--line);background:#17243a;color:#c1d1e8}
+.console{height:145px;flex-shrink:0}
+.console-content{height:96px;overflow:auto;background:#080d16;border-radius:7px;padding:9px;font:11px/1.7 monospace;color:#aabbd0}
+.console-line.success{color:var(--green)}
+.console-line.error{color:#ff8498}
+.console-line.info{color:#80b8ff}
+.right .preview-panel{flex:1}
+.preview-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#18263a;color:#aabbd0;border-radius:6px;padding:7px 10px;font-size:10px}
+.tab.active{background:#12382c;border-color:#2d8a60;color:var(--green)}
+.preview-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.preview-top strong{font-size:12px}
+.preview-top span{font-size:10px;color:var(--green)}
+.canvas-wrap{background:#070c14;border:1px solid #2a3b53;padding:7px;border-radius:10px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;image-rendering:pixelated;touch-action:manipulation}
+.game-stats{display:flex;justify-content:space-between;gap:8px;margin-top:9px;background:#17243a;padding:10px;border-radius:8px;font-size:10px}
+.game-stats strong{color:var(--green)}
+.tools{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0}
+.tool{background:#19273c;border:1px solid var(--line);border-radius:6px;padding:7px 9px;color:#c7d6e9;font-size:10px}
+.tool.active{border-color:var(--green);color:var(--green);background:#12382c}
+.controls{display:flex;align-items:center;justify-content:space-around;gap:12px;padding:8px 0}
+.dpad{display:grid;grid-template-columns:repeat(3,37px);grid-template-rows:repeat(3,34px);gap:3px}
+.dir{background:#1c3555;color:white;border:1px solid #426b9d;border-radius:7px}
+.up{grid-area:1/2}.left{grid-area:2/1}.right{grid-area:2/3}.down{grid-area:3/2}
+.action{width:48px;height:48px;border-radius:50%;background:#173c65;border:2px solid #579cff;color:white;font-size:17px}
+.action.jump{border-color:#39e6c0;background:#174c4b}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.inspector-section{border-bottom:1px solid var(--line);padding:13px 0}
+.inspector-section:last-child{border:0}
+.inspector-section h4{font-size:11px;margin:0 0 11px}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0;font-size:10px;color:var(--muted)}
+.field input[type=range]{width:48%;accent-color:var(--green)}
+.field input[type=color]{width:50px;height:28px;border:0;background:transparent}
+.field input[type=text],.field select{width:55%;background:#080f1b;color:white;border:1px solid var(--line);border-radius:6px;padding:7px;font-size:10px}
+.asset-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.asset-item{background:#1b2b40;border:1px solid var(--line);padding:8px;border-radius:7px;font-size:10px;color:#c9d8e9}
+.output-area{background:#0a111e;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px}
+.output-area h3{font-size:12px;margin:0 0 10px}
+.output-title{font-size:23px;font-weight:950;border-left:4px solid var(--green);padding-left:10px;margin:10px 0}
+.output-area p{font-size:12px;color:#b8c8db;line-height:1.6}
+.ai-chat{height:110px;overflow:auto;background:#080d16;border-radius:7px;padding:8px;font-size:11px}
+.ai-msg{padding:8px;border-radius:7px;margin:5px 0;max-width:90%;overflow-wrap:anywhere}
+.ai-msg.bot{background:#163729;color:#b4f9d2;width:fit-content}
+.ai-msg.user{background:#193657;margin-left:auto;width:fit-content}
+.chat-row{display:flex;gap:6px;margin-top:7px}
+.chat-row input{flex:1;min-width:0;background:#080f1b;border:1px solid var(--line);color:white;padding:8px;border-radius:6px;font-size:11px}
+.calc{max-width:260px;background:#17243a;padding:10px;border-radius:9px}
+.calc-display{background:#080d16;color:var(--green);font:22px monospace;padding:12px;text-align:right;overflow-wrap:anywhere;margin-bottom:8px}
 .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.calc-grid button{height:43px;border:0;border-radius:6px;background:#253650;color:white}
-.calc-grid .op{background:#12573f;color:#a5ffd1}
-.assets{display:flex;gap:8px;flex-wrap:wrap}
-.asset{
- background:#17243a;border:1px solid var(--border);
- padding:9px;border-radius:8px;font-size:11px
-}
-.actions{
- position:sticky;bottom:0;background:#080e1beF;
- backdrop-filter:blur(12px);padding:12px;
- display:flex;justify-content:center;gap:10px;border-top:1px solid var(--border);
- z-index:5
-}
-.big{
- flex:1;max-width:330px;padding:14px;border:0;border-radius:10px;
- font-weight:900;color:#04150c;background:linear-gradient(100deg,#9cff56,#00ca68)
-}
-.big.export{background:linear-gradient(100deg,#ff5278,#df064b);color:white}
-.status{
- padding:10px 16px;background:#07111d;border-top:1px solid var(--border);
- color:var(--green);font-size:11px;display:flex;justify-content:space-between;gap:8px
-}
+.calc-grid button{height:38px;background:#293b55;color:white;border:0;border-radius:6px}
+.calc-grid button.op{background:#13553e;color:#b5ffda}
+.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#0c1220;border-top:1px solid var(--line);position:sticky;bottom:0;z-index:10}
+.bottom-left,.bottom-right{display:flex;gap:8px;align-items:center}
+.bottom-bar .btn{min-width:95px}
+.statusbar{padding:7px 16px;background:#070c15;color:var(--muted);font-size:10px;display:flex;justify-content:space-between}
 .hidden{display:none!important}
-@media(max-width:850px){
- .main{grid-template-columns:1fr;padding:0 9px 12px;gap:10px}
- .editor-wrap,#editor{min-height:280px}
- header{padding:10px 12px}
- .architect{font-size:9px;max-width:110px}
-}
-@media(max-width:420px){
- .brand h1{font-size:18px}
- .logo{width:40px;height:40px}
- .panel-body{padding:9px}
- .dpad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(3,41px)}
- .action{width:53px;height:53px}
- .big{font-size:11px;padding:12px 5px}
-}
+@media(max-width:1100px){.workspace{grid-template-columns:175px minmax(300px,1fr)}.right{grid-column:2}.sidebar{grid-row:1/3}}
+@media(max-width:720px){.workspace{display:flex;flex-direction:column;padding:8px}.sidebar{display:none}.topbar{padding:0 11px;height:60px}.brand-name{font-size:15px}.brand-sub{font-size:8px}.top-actions .status-pill{display:none}.editor-panel{min-height:480px}.right{display:flex}.bottom-bar{padding:9px;flex-wrap:wrap}.bottom-bar .btn{min-width:0;flex:1;padding:11px 6px;font-size:10px}.statusbar{font-size:9px}.console{height:130px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
-<header>
+<header class="topbar">
  <div class="brand">
   <div class="logo">SM</div>
   <div>
-   <h1>SM STUDIO <span class="version">v24.0</span></h1>
-   <div class="sub">PRO MAX GAME ENGINE</div>
+   <div class="brand-name">SM STUDIO <span class="version">v25.0 PRO</span></div>
+   <div class="brand-sub">CREATIVE DEVELOPMENT ENVIRONMENT</div>
   </div>
  </div>
- <div class="architect">🟢 ARCHITECT<br>SM MAHDIN SHARKER</div>
+ <div class="top-actions">
+  <span class="status-pill">● ENGINE ONLINE</span>
+  <button class="btn" id="newProject">＋ NEW</button>
+  <button class="btn" id="loadBtn">OPEN</button>
+ </div>
 </header>
 
-<div class="toolbar">
- <span>PROJECT / MY_GAME_PROJECT</span>
- <span class="live">● ENGINE ONLINE</span>
-</div>
-
-<main class="main">
-
-<section class="panel">
- <div class="panel-head">
-  <span> &lt;/&gt; <span class="green">SM CODE EDITOR</span></span>
-  <button class="tool" id="reset">RESET</button>
+<div class="workspace">
+<aside class="sidebar">
+ <div class="side-section">WORKSPACE</div>
+ <div class="nav active" data-view="editor"><span class="nav-icon">⌨</span> Code Editor</div>
+ <div class="nav" data-view="game"><span class="nav-icon">🎮</span> Game Studio</div>
+ <div class="nav" data-view="assets"><span class="nav-icon">▧</span> Asset Manager</div>
+ <div class="nav" data-view="settings"><span class="nav-icon">⚙</span> Engine Settings</div>
+ <div class="side-section">PROJECT TOOLS</div>
+ <div class="nav" id="navCompile"><span class="nav-icon">▶</span> Compile Project</div>
+ <div class="nav" id="navSave"><span class="nav-icon">▣</span> Save Project</div>
+ <div class="nav" id="navExport"><span class="nav-icon">⇧</span> Export Game</div>
+ <div class="project-card">
+  <small>CURRENT PROJECT</small>
+  <strong id="projectName">MY_GAME_PROJECT</strong>
+  <p>SM Language · v25.0</p>
  </div>
- <div class="panel-body">
-  <div class="editor-wrap">
-   <div class="numbers" id="numbers">1</div>
-   <textarea id="editor" spellcheck="false" autocapitalize="off">Create Title: "SM PRO GAME"
+</aside>
+
+<main class="center">
+ <section class="panel editor-panel">
+  <div class="panel-head">
+   <span>⌨ &nbsp;SM LANGUAGE EDITOR</span>
+   <small>● UTF-8 &nbsp; · &nbsp; v25.0</small>
+  </div>
+  <div class="panel-body" style="display:flex;flex-direction:column;flex:1">
+   <div class="editor-toolbar">
+    <span>main.sm &nbsp; / &nbsp; source code</span>
+    <div style="display:flex;gap:5px">
+     <button class="btn" id="formatBtn">FORMAT</button>
+     <button class="btn primary" id="compileSmall">▶ RUN</button>
+    </div>
+   </div>
+   <div class="editor-wrap">
+    <div class="line-numbers" id="numbers">1</div>
+    <textarea id="editor" spellcheck="false" autocapitalize="off">Create Title: "SM PRO GAME"
 Say: "Welcome to your own game world!"
 
 Create AI: "Welcome to SM AI!"
@@ -228,157 +182,168 @@ Move Button: "LEFT" act Hero,left
 Move Button: "RIGHT" act Hero,right
 
 Create Enemy: "Slime" at 500, 250
-Create Calc: "SM Calculator"</textarea>
-  </div>
-  <div class="editor-footer">
-   ● UTF-8 &nbsp; ● SM LANGUAGE v24.0<br>
-   Tip: Press CTRL + ENTER to compile.
-  </div>
- </div>
-</section>
+Create Coin: "Gold" at 380, 320
+Create Tree: "Oak" at 160, 320
+Create Rock: "Stone" at 260, 390
 
-<section class="panel">
- <div class="panel-head">
-  <span>🎮 <span class="green">GAME STUDIO</span></span>
-  <span class="live">● LIVE</span>
- </div>
- <div class="panel-body">
-
-  <div class="tabs">
-   <button class="tab active" data-tab="scene">SCENE</button>
-   <button class="tab" data-tab="assets">ASSETS</button>
-   <button class="tab" data-tab="settings">SETTINGS</button>
-  </div>
-
-  <div id="scene">
-   <div class="preview-head">
-    <span>🌳 GAME PREVIEW</span><span style="color:var(--green)">60 FPS</span>
+Create Calc: "SM Calculator"
+BACKGROUND: "#4d9c3d"
+PLAYER_SPEED: 20</textarea>
    </div>
-
-   <div class="canvas-wrap">
-    <canvas id="game" width="960" height="540"></canvas>
+   <div class="editor-foot">
+    <span>SM LANGUAGE · LIVE SOURCE</span>
+    <span>CTRL + ENTER TO COMPILE</span>
    </div>
-
-   <div class="game-info">
-    <div>
-     <strong>🟢 HERO READY</strong><br>
-     <span class="coords" id="coords">X:100 Y:250</span>
-    </div>
-    <span>♥ 100 HP</span>
-   </div>
-
-   <div class="scene-tools">
-    <button class="tool active" data-place="select">SELECT</button>
-    <button class="tool" data-place="tree">🌳 TREE</button>
-    <button class="tool" data-place="rock">🪨 ROCK</button>
-    <button class="tool" data-place="coin">🪙 COIN</button>
-    <button class="tool" data-place="enemy">👾 ENEMY</button>
-    <button class="tool" id="clearScene">CLEAR OBJECTS</button>
-   </div>
-
-   <div class="controls">
-    <div class="dpad">
-     <button class="dir up" data-dir="up">▲</button>
-     <button class="dir left" data-dir="left">◀</button>
-     <button class="dir right" data-dir="right">▶</button>
-     <button class="dir down" data-dir="down">▼</button>
-    </div>
-    <button class="action" id="attack">⚔</button>
-    <button class="action jump" id="jump">⬆</button>
+   <div class="examples">
+    <button class="example" data-example="game">GAME EXAMPLE</button>
+    <button class="example" data-example="website">WEBSITE EXAMPLE</button>
+    <button class="example" data-example="calculator">CALCULATOR</button>
+    <button class="example" data-example="ai">AI EXAMPLE</button>
    </div>
   </div>
+ </section>
 
-  <div id="assets" class="hidden">
-   <h3>📦 ASSET MANAGER</h3>
-   <p style="font-size:12px;color:var(--muted)">Upload your own PNG, JPG, WEBP or GIF images. Uploaded images can be placed in the scene.</p>
-   <input type="file" id="assetInput" accept="image/*" multiple>
-   <div class="assets" id="assetList"></div>
+ <section class="panel console">
+  <div class="panel-head"><span>⌁ &nbsp;COMPILER CONSOLE</span><button class="btn" id="clearConsole">CLEAR</button></div>
+  <div class="panel-body" style="padding:9px">
+   <div class="console-content" id="console">
+    <div class="console-line success">✓ SM STUDIO v25.0 initialized.</div>
+    <div class="console-line info">Ready to compile your SM Language project.</div>
+   </div>
   </div>
-
-  <div id="settings" class="hidden">
-   <h3>⚙ ENGINE SETTINGS</h3>
-   <p style="font-size:12px;color:var(--muted)">Change the game background and movement speed.</p>
-   <label>Movement speed</label>
-   <input type="range" id="speed" min="5" max="60" value="20">
-   <p id="speedValue">20 pixels</p>
-   <label>World background</label><br>
-   <input type="color" id="worldColor" value="#4d9c3d">
-   <p style="font-size:11px;color:var(--muted)">Changes apply immediately.</p>
-  </div>
-
-  <div class="output" id="output">
-   <h3>📋 ENGINE OUTPUT</h3>
-   <div id="outputContent" style="font-size:12px;color:#9eb3c9">Ready to build your game!</div>
-  </div>
-
- </div>
-</section>
+ </section>
 </main>
 
-<div class="actions">
- <button class="big" id="compile">▶ COMPILE</button>
- <button class="big" id="save">💾 SAVE</button>
- <button class="big export" id="export">⇧ EXPORT</button>
+<section class="right">
+ <div class="panel preview-panel">
+  <div class="panel-head">
+   <span>🎮 &nbsp;PROJECT PREVIEW</span>
+   <div class="preview-tabs">
+    <button class="tab active" data-tab="scene">SCENE</button>
+    <button class="tab" data-tab="assets">ASSETS</button>
+    <button class="tab" data-tab="settings">SETTINGS</button>
+   </div>
+  </div>
+  <div class="panel-body">
+   <div id="tab-scene" class="tab-content active">
+    <div class="preview-top"><strong id="previewTitle">SM PRO GAME</strong><span>● LIVE PREVIEW</span></div>
+    <div class="canvas-wrap"><canvas id="game" width="960" height="540"></canvas></div>
+    <div class="game-stats">
+     <span><strong id="heroStatus">● HERO READY</strong><br><span id="coords">X:100 Y:250</span></span>
+     <span>♥ <strong id="hp">100</strong> HP<br>🪙 <strong id="score">0</strong> COINS</span>
+    </div>
+    <div class="tools">
+     <button class="tool active" data-place="select">SELECT</button>
+     <button class="tool" data-place="tree">🌳 TREE</button>
+     <button class="tool" data-place="rock">🪨 ROCK</button>
+     <button class="tool" data-place="coin">🪙 COIN</button>
+     <button class="tool" data-place="enemy">👾 ENEMY</button>
+     <button class="tool" id="clearScene">CLEAR</button>
+    </div>
+    <div class="controls">
+     <div class="dpad">
+      <button class="dir up" data-dir="up">▲</button>
+      <button class="dir left" data-dir="left">◀</button>
+      <button class="dir right" data-dir="right">▶</button>
+      <button class="dir down" data-dir="down">▼</button>
+     </div>
+     <button class="action" id="attack">⚔</button>
+     <button class="action jump" id="jump">⬆</button>
+    </div>
+   </div>
+
+   <div id="tab-assets" class="tab-content">
+    <h3 style="font-size:13px">📦 ASSET MANAGER</h3>
+    <p style="font-size:11px;color:var(--muted)">Upload image assets and place them in your game world.</p>
+    <input type="file" id="assetInput" accept="image/*" multiple>
+    <div class="asset-list" id="assetList"></div>
+   </div>
+
+   <div id="tab-settings" class="tab-content">
+    <h3 style="font-size:13px">⚙ ENGINE SETTINGS</h3>
+    <div class="inspector-section">
+     <h4>PLAYER SETTINGS</h4>
+     <div class="field"><label>Movement speed</label><input type="range" id="speed" min="5" max="60" value="20"></div>
+     <div class="field"><label>Speed value</label><strong id="speedValue">20 px</strong></div>
+    </div>
+    <div class="inspector-section">
+     <h4>WORLD SETTINGS</h4>
+     <div class="field"><label>Background color</label><input type="color" id="worldColor" value="#4d9c3d"></div>
+    </div>
+    <div class="inspector-section">
+     <h4>PROJECT</h4>
+     <div class="field"><label>Project name</label><input id="projectInput" type="text" value="MY_GAME_PROJECT"></div>
+    </div>
+   </div>
+
+   <div class="output-area" id="output">
+    <h3>⌁ &nbsp;PROGRAM OUTPUT</h3>
+    <div id="outputContent"><p>Compile your SM Language code to see the generated project here.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
 </div>
 
-<div class="status">
- <span id="status">✓ SM STUDIO READY</span>
- <span>v24.0 PRO MAX</span>
-</div>
-
+<footer class="bottom-bar">
+ <div class="bottom-left"><span style="font-size:11px;color:var(--muted)">SM ENGINE</span></div>
+ <div class="bottom-right">
+  <button class="btn primary" id="compile">▶ COMPILE</button>
+  <button class="btn" id="save">▣ SAVE</button>
+  <button class="btn blue" id="export">⇧ EXPORT</button>
+ </div>
+</footer>
+<div class="statusbar"><span id="status">✓ SM STUDIO READY</span><span>SM STUDIO v25.0 PRO MAX</span></div>
 </div>
 
 <script>
 "use strict";
+const $=id=>document.getElementById(id);
+const editor=$("editor"),canvas=$("game"),ctx=canvas.getContext("2d");
+const W=960,H=540;
+const defaultCode=editor.value;
 
-/* SM STUDIO CORE */
+let player={name:"Hero",x:100,y:250};
+let objects=[];
+let memories={};
+let bindings={};
+let images=[];
+let activeTool="select";
+let speed=20;
+let worldColor="#4d9c3d";
+let title="SM PRO GAME";
+let projectName="MY_GAME_PROJECT";
+let hp=100,score=0,calculator="";
+let gameEnabled=true;
+let sourceCommands=[];
+let lastBuild=null;
 
-const $ = id => document.getElementById(id);
-const editor = $("editor");
-const canvas = $("game");
-const ctx = canvas.getContext("2d");
-
-const W = 960, H = 540;
-const defaultCode = editor.value;
-
-let player = {name:"Hero",x:100,y:250};
-let objects = [];
-let memories = {};
-let bindings = {};
-let images = [];
-let activeTool = "select";
-let speed = 20;
-let worldColor = "#4d9c3d";
-let title = "SM PRO GAME";
-let calculator = "";
-let projectName = "My SM Project";
-
-/* EDITOR */
-
+function consoleLog(message,type="info"){
+ const line=document.createElement("div");
+ line.className="console-line "+type;
+ line.textContent=(type==="success"?"✓ ":type==="error"?"✕ ":"› ")+message;
+ $("console").appendChild(line);
+ $("console").scrollTop=$("console").scrollHeight;
+}
+function setStatus(s){$("status").textContent=s}
 function updateNumbers(){
  const n=editor.value.split("\n").length;
  $("numbers").textContent=Array.from({length:n},(_,i)=>i+1).join("\n");
 }
 editor.addEventListener("input",updateNumbers);
-editor.addEventListener("scroll",()=>{
- $("numbers").scrollTop=editor.scrollTop;
-});
+editor.addEventListener("scroll",()=>{$("numbers").scrollTop=editor.scrollTop});
 editor.addEventListener("keydown",e=>{
  if(e.key==="Tab"){
   e.preventDefault();
   const a=editor.selectionStart,b=editor.selectionEnd;
-  editor.setRangeText("  ",a,b,"end");
-  updateNumbers();
+  editor.setRangeText("  ",a,b,"end");updateNumbers();
  }
- if((e.ctrlKey||e.metaKey)&&e.key==="Enter")compile();
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();compile();}
 });
 updateNumbers();
 
-/* PIXEL WORLD */
-
 function box(x,y,w,h,color){
- ctx.fillStyle=color;
- ctx.fillRect(Math.round(x),Math.round(y),w,h);
+ ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h);
 }
 function random(n){
  const x=Math.sin(n*127.1+311.7)*43758.5453;
@@ -396,498 +361,548 @@ function tree(x,y,s=1){
 function drawBackground(){
  box(0,0,W,H,worldColor);
  for(let i=0;i<500;i++){
-  let x=random(i+10)*W,y=random(i+1000)*H;
+  const x=random(i+10)*W,y=random(i+1000)*H;
   box(x,y,5,4,i%2?"#60a947":"#388532");
  }
- // Dirt path
  box(0,430,W,65,"#ad8050");
  box(0,437,W,8,"#d0a16b");
- // Pond
  box(790,25,150,105,"#725139");
  box(798,33,134,89,"#31a9cf");
  box(815,42,70,5,"#8ce6ed");
- tree(55,55,1.2);
- tree(720,35,1.3);
- tree(30,400,1);
- tree(875,405,1);
- // Flowers
+ tree(55,55,1.2);tree(720,35,1.3);
+ tree(30,400,1);tree(875,405,1);
  for(let i=0;i<60;i++){
-  let x=random(i+500)*W,y=random(i+900)*H;
+  const x=random(i+500)*W,y=random(i+900)*H;
   box(x,y,8,5,"#2a7a32");
   if(i%3===0)box(x+2,y-6,5,5,i%2?"#ffd34e":"#ff75c3");
  }
- // Rock decoration
  box(220,180,40,24,"#727e89");
  box(228,173,24,9,"#a4adb5");
 }
 function drawHero(){
- let x=player.x,y=player.y;
- // Shadow
+ const x=player.x,y=player.y;
  ctx.fillStyle="#17331e88";
  ctx.beginPath();ctx.ellipse(x+16,y+42,22,7,0,0,Math.PI*2);ctx.fill();
- // Body and legs
  box(x+4,y+31,11,10,"#253d68");
  box(x+18,y+31,11,10,"#253d68");
  box(x+3,y+16,29,19,"#246dc1");
  box(x+8,y+19,19,12,"#4195e8");
- // Head
  box(x+5,y,24,22,"#e9aa79");
  box(x+3,y-5,28,10,"#43271d");
  box(x+7,y-9,20,8,"#55301e");
  box(x+21,y+8,3,4,"#171b28");
  box(x-2,y+19,7,14,"#e9aa79");
  box(x+30,y+19,7,14,"#e9aa79");
- ctx.font="bold 18px Arial";
- ctx.textAlign="center";
- ctx.fillStyle="white";
+ ctx.font="bold 18px Arial";ctx.textAlign="center";ctx.fillStyle="white";
  ctx.shadowColor="#000";ctx.shadowBlur=4;
- ctx.fillText(player.name,x+16,y-16);
- ctx.shadowBlur=0;
+ ctx.fillText(player.name,x+16,y-16);ctx.shadowBlur=0;
 }
 function drawObjects(){
  objects.forEach(o=>{
   if(o.type==="tree")tree(o.x,o.y,.7);
   if(o.type==="rock"){
-   box(o.x,o.y,38,24,"#707e8b");
-   box(o.x+7,o.y-6,23,9,"#a5b1bc");
+   box(o.x,o.y,38,24,"#707e8b");box(o.x+7,o.y-6,23,9,"#a5b1bc");
   }
   if(o.type==="coin"){
-   ctx.fillStyle="#ffd34c";
-   ctx.beginPath();ctx.arc(o.x+10,o.y+10,10,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#ffd34c";ctx.beginPath();ctx.arc(o.x+10,o.y+10,10,0,Math.PI*2);ctx.fill();
    ctx.fillStyle="#fff4a0";ctx.fillRect(o.x+7,o.y+3,4,12);
   }
   if(o.type==="enemy"){
    box(o.x,o.y,30,28,"#7b4cbb");
-   box(o.x+5,o.y+8,5,6,"white");
-   box(o.x+20,o.y+8,5,6,"white");
-   box(o.x+8,o.y+10,3,4,"#16122b");
-   box(o.x+21,o.y+10,3,4,"#16122b");
+   box(o.x+5,o.y+8,5,6,"white");box(o.x+20,o.y+8,5,6,"white");
+   box(o.x+8,o.y+10,3,4,"#16122b");box(o.x+21,o.y+10,3,4,"#16122b");
   }
   if(o.type==="image"&&o.image){
-   ctx.drawImage(o.image,o.x,o.y,o.w,o.h);
+   try{ctx.drawImage(o.image,o.x,o.y,o.w,o.h)}catch(e){}
   }
  });
 }
 function render(){
  ctx.clearRect(0,0,W,H);
- drawBackground();
- drawObjects();
- drawHero();
- ctx.textAlign="left";ctx.font="bold 17px Arial";
- ctx.fillStyle="white";ctx.fillText("♥ HP 100",20,28);
- ctx.textAlign="right";
- ctx.fillText("X:"+Math.round(player.x)+" Y:"+Math.round(player.y),W-20,28);
- $("coords").textContent="X: "+Math.round(player.x)+" Y: "+Math.round(player.y);
+ drawBackground();drawObjects();drawHero();
+ ctx.textAlign="left";ctx.font="bold 17px Arial";ctx.fillStyle="white";
+ ctx.fillText("♥ HP "+hp,20,28);
+ ctx.textAlign="right";ctx.fillText("X:"+Math.round(player.x)+" Y:"+Math.round(player.y),W-20,28);
+ $("coords").textContent="X:"+Math.round(player.x)+" Y:"+Math.round(player.y);
+ $("hp").textContent=hp;$("score").textContent=score;
 }
 function move(dir){
+ if(!gameEnabled)return;
+ const allowed=Object.keys(bindings);
+ if(allowed.length&&!bindings[dir])return;
  if(dir==="up")player.y-=speed;
  if(dir==="down")player.y+=speed;
  if(dir==="left")player.x-=speed;
  if(dir==="right")player.x+=speed;
  player.x=Math.max(0,Math.min(W-38,player.x));
  player.y=Math.max(35,Math.min(H-45,player.y));
- render();
+ checkCoins();render();
 }
-
-/* INPUT */
-
-document.querySelectorAll("[data-dir]").forEach(b=>{
- b.addEventListener("click",()=>move(b.dataset.dir));
-});
-document.addEventListener("keydown",e=>{
- if(e.target===editor||e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
- const keys={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
- if(keys[e.key]){
-  e.preventDefault();
-  move(keys[e.key]);
- }
-});
-$("jump").onclick=()=>{
- player.y=Math.max(35,player.y-35);render();sound(450);
- log("Hero jumped!");
-};
-$("attack").onclick=()=>{
- sound(130);log("Hero attacked!");
-};
-
-/* SOUND EFFECTS */
-
+function checkCoins(){
+ objects=objects.filter(o=>{
+  if(o.type==="coin"&&Math.abs(o.x-player.x)<30&&Math.abs(o.y-player.y)<35){
+   score++;consoleLog("Coin collected! Score: "+score,"success");return false;
+  }
+  return true;
+ });
+}
 function sound(freq=440){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
-  const audio=new AC();
-  const osc=audio.createOscillator();
-  const gain=audio.createGain();
-  osc.frequency.value=freq;
-  osc.type="square";
-  gain.gain.setValueAtTime(.07,audio.currentTime);
+  const audio=new AC(),osc=audio.createOscillator(),gain=audio.createGain();
+  osc.frequency.value=freq;osc.type="square";
+  gain.gain.setValueAtTime(.06,audio.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);
   osc.connect(gain);gain.connect(audio.destination);
   osc.start();osc.stop(audio.currentTime+.12);
   osc.onended=()=>audio.close();
  }catch(e){}
 }
-
-/* SCENE EDITOR */
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>move(b.dataset.dir)));
+document.addEventListener("keydown",e=>{
+ if(e.target===editor||e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
+ const keys={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
+ if(keys[e.key]){e.preventDefault();move(keys[e.key]);}
+});
+$("jump").onclick=()=>{
+ if(!gameEnabled)return;
+ player.y=Math.max(35,player.y-40);render();sound(450);
+ consoleLog("Player jumped.","success");
+};
+$("attack").onclick=()=>{
+ if(!gameEnabled)return;
+ sound(130);
+ const target=objects.findIndex(o=>o.type==="enemy"&&Math.abs(o.x-player.x)<90&&Math.abs(o.y-player.y)<80);
+ if(target>=0){objects.splice(target,1);score+=5;consoleLog("Enemy defeated! +5 points.","success");}
+ else consoleLog("Attack performed.");
+ render();
+};
 
 document.querySelectorAll("[data-place]").forEach(b=>{
  b.onclick=()=>{
   activeTool=b.dataset.place;
   document.querySelectorAll("[data-place]").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");
-  log("Selected tool: "+activeTool);
+  consoleLog("Scene tool selected: "+activeTool);
  };
 });
 canvas.addEventListener("click",e=>{
  if(activeTool==="select")return;
  const r=canvas.getBoundingClientRect();
- const x=(e.clientX-r.left)*W/r.width;
- const y=(e.clientY-r.top)*H/r.height;
- objects.push({type:activeTool,x:Math.round(x),y:Math.round(y)});
- render();
- log("Placed "+activeTool+" in scene.");
+ const x=Math.round((e.clientX-r.left)*W/r.width);
+ const y=Math.round((e.clientY-r.top)*H/r.height);
+ objects.push({type:activeTool,x,y});
+ render();consoleLog("Placed "+activeTool+" at "+x+", "+y,"success");
 });
 $("clearScene").onclick=()=>{
- if(!confirm("Remove all scene objects?"))return;
- objects=[];render();log("Scene objects cleared.");
+ if(!confirm("Clear all scene objects?"))return;
+ objects=objects.filter(o=>o.type==="image");
+ render();consoleLog("Scene objects cleared.");
 };
-
-/* ASSET MANAGER */
 
 $("assetInput").addEventListener("change",e=>{
  [...e.target.files].forEach(file=>{
   if(!file.type.startsWith("image/"))return;
-  const url=URL.createObjectURL(file);
-  const img=new Image();
+  const url=URL.createObjectURL(file),img=new Image();
   img.onload=()=>{
    images.push({name:file.name,img,url});
-   const button=document.createElement("button");
-   button.className="asset";
-   button.textContent="🖼 "+file.name;
-   button.onclick=()=>{
-    activeTool="select";
-    objects.push({
-     type:"image",x:100,y:100,w:Math.min(120,img.width),
-     h:Math.min(120,img.height),image:img
-    });
-    render();log("Placed image: "+file.name);
+   const b=document.createElement("button");b.className="asset-item";
+   b.textContent="🖼 "+file.name;
+   b.onclick=()=>{
+    objects.push({type:"image",x:100,y:100,w:Math.min(120,img.width),h:Math.min(120,img.height),image:img});
+    render();consoleLog("Placed image: "+file.name,"success");
    };
-   $("assetList").appendChild(button);
+   $("assetList").appendChild(b);
   };
   img.src=url;
  });
 });
 
-/* SETTINGS */
-
 $("speed").oninput=e=>{
- speed=Number(e.target.value);
- $("speedValue").textContent=speed+" pixels";
+ speed=Number(e.target.value);$("speedValue").textContent=speed+" px";
 };
-$("worldColor").oninput=e=>{
- worldColor=e.target.value;render();
+$("worldColor").oninput=e=>{worldColor=e.target.value;render();};
+$("projectInput").oninput=e=>{
+ projectName=e.target.value.trim()||"MY_GAME_PROJECT";
+ $("projectName").textContent=projectName;
 };
-
-/* TABS */
 
 document.querySelectorAll("[data-tab]").forEach(b=>{
  b.onclick=()=>{
   document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));
   b.classList.add("active");
-  ["scene","assets","settings"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));
+  document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));
+  $("tab-"+b.dataset.tab).classList.add("active");
  };
 });
-
-/* OUTPUT */
-
-function log(text){
- $("outputContent").textContent=text;
+document.querySelectorAll("[data-view]").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll("[data-view]").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  const view=b.dataset.view;
+  if(view==="game")activateTab("scene");
+  if(view==="assets")activateTab("assets");
+  if(view==="settings")activateTab("settings");
+  if(view==="editor")editor.focus();
+ };
+});
+function activateTab(name){
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));
+ document.querySelectorAll(".tab-content").forEach(x=>x.classList.toggle("active",x.id==="tab-"+name));
 }
 
-/* COMPILER */
+function parseProgram(source){
+ const state={
+  title:"SM PROJECT",messages:[],player:{name:"Hero",x:100,y:250},
+  enemies:[],objects:[],memories:{},bindings:{},calcName:null,
+  aiName:null,background:null,speed:null,projectName:null,
+  heading:null,texts:[],buttons:[],inputs:[],type:"GAME",errors:[]
+ };
+ const lines=source.split(/\r?\n/);
+ function err(i,msg){state.errors.push("Line "+(i+1)+": "+msg);}
+ for(let i=0;i<lines.length;i++){
+  let cmd=lines[i].trim();
+  if(!cmd||cmd.startsWith("//")||cmd.startsWith("#"))continue;
+  let m;
+  try{
+   if((m=cmd.match(/^PROJECT\s*:\s*["'](.+?)["']$/i))){state.projectName=m[1];continue;}
+   if((m=cmd.match(/^TYPE\s*:\s*(GAME|WEBSITE|CALCULATOR|AI)$/i))){state.type=m[1].toUpperCase();continue;}
+   if((m=cmd.match(/^Create Title:\s*["'](.*?)["']$/i))){state.title=m[1];continue;}
+   if((m=cmd.match(/^Say:\s*["'](.*?)["']$/i))){state.messages.push(m[1]);continue;}
+   if((m=cmd.match(/^Spawn Player:\s*["'](.+?)["']\s+at\s*(-?\d+)\s*,\s*(-?\d+)$/i))){
+    state.player={name:m[1],x:Number(m[2]),y:Number(m[3])};continue;
+   }
+   if((m=cmd.match(/^Move Button:\s*["'](.+?)["']\s+act\s+([A-Za-z_]\w*)\s*,\s*(up|down|left|right)$/i))){
+    state.bindings[m[3].toLowerCase()]={label:m[1],player:m[2]};continue;
+   }
+   if((m=cmd.match(/^Create (Enemy|Coin|Tree|Rock):\s*["'](.+?)["']\s+at\s*(-?\d+)\s*,\s*(-?\d+)$/i))){
+    const type=m[1].toLowerCase();
+    state.objects.push({type:type==="enemy"?"enemy":type,x:Number(m[3]),y:Number(m[4]),name:m[2]});continue;
+   }
+   if((m=cmd.match(/^Create Calc:\s*["'](.+?)["']$/i))){state.calcName=m[1];continue;}
+   if((m=cmd.match(/^Create AI:\s*["'](.+?)["']$/i))){state.aiName=m[1];continue;}
+   if((m=cmd.match(/^Learn:\s*["'](.+?)["']\s*->\s*["'](.*?)["']$/i))){
+    state.memories[m[1].toLowerCase()]=m[2];continue;
+   }
+   if((m=cmd.match(/^BACKGROUND:\s*["']?(#[0-9a-f]{3,8})["']?$/i))){state.background=m[1];continue;}
+   if((m=cmd.match(/^PLAYER_SPEED:\s*(\d+)$/i))){state.speed=Math.max(1,Math.min(100,Number(m[1])));continue;}
+   if((m=cmd.match(/^HEADING:\s*["'](.*?)["']$/i))){state.heading=m[1];continue;}
+   if((m=cmd.match(/^TEXT:\s*["'](.*?)["']$/i))){state.texts.push(m[1]);continue;}
+   if((m=cmd.match(/^BUTTON:\s*["'](.*?)["']$/i))){state.buttons.push(m[1]);continue;}
+   if((m=cmd.match(/^INPUT:\s*["'](.*?)["']$/i))){state.inputs.push(m[1]);continue;}
+   if(/^END$/i.test(cmd))continue;
+   err(i,"Unknown or invalid command: "+cmd);
+  }catch(e){err(i,e.message);}
+ }
+ if(state.errors.length)throw new Error(state.errors.join("\n"));
+ return state;
+}
 
 function compile(){
- memories={};bindings={};
- objects=objects.filter(o=>o.type==="image");
- const lines=editor.value.split("\n");
- let newPlayer={name:"Hero",x:100,y:250};
- let messages=[];
- let newTitle="SM PRO GAME";
- let calcName=null;
- let enemyList=[];
+ consoleLog("Starting compilation...");
+ setStatus("◌ COMPILING PROJECT...");
  try{
-  for(const raw of lines){
-   const cmd=raw.trim();
-   if(!cmd||cmd.startsWith("//"))continue;
-   let m;
-   if((m=cmd.match(/^Create Title:\s*"([^"]*)"/i)))newTitle=m[1];
-   else if((m=cmd.match(/^Say:\s*"([^"]*)"/i)))messages.push(m[1]);
-   else if((m=cmd.match(/^Learn:\s*"([^"]*)"\s*->\s*"([^"]*)"/i)))memories[m[1].toLowerCase()]=m[2];
-   else if((m=cmd.match(/^Spawn Player:\s*"([^"]+)"\s+at\s*(-?\d+)\s*,\s*(-?\d+)/i))){
-    newPlayer={name:m[1],x:Number(m[2]),y:Number(m[3])};
-   }
-   else if((m=cmd.match(/^Move Button:\s*"([^"]+)"\s+act\s+([^,\s]+)\s*,\s*(up|down|left|right)/i))){
-    bindings[m[3].toLowerCase()]={name:m[1],player:m[2]};
-   }
-   else if((m=cmd.match(/^Create Enemy:\s*"([^"]+)"\s+at\s*(-?\d+)\s*,\s*(-?\d+)/i))){
-    enemyList.push({type:"enemy",x:Number(m[2]),y:Number(m[3])});
-   }
-   else if((m=cmd.match(/^Create Calc:\s*"([^"]*)"/i)))calcName=m[1];
-  }
-  player=newPlayer;
+  const program=parseProgram(editor.value);
+  lastBuild=program;
+  title=program.title;
+  projectName=program.projectName||projectName;
+  $("projectName").textContent=projectName;
+  $("previewTitle").textContent=title;
+  memories=program.memories;
+  bindings=program.bindings;
+  player={...program.player};
   player.x=Math.max(0,Math.min(W-38,player.x));
   player.y=Math.max(35,Math.min(H-45,player.y));
-  objects.push(...enemyList);
-  title=newTitle;
+  hp=100;score=0;
+  objects=[...program.objects,...objects.filter(o=>o.type==="image")];
+  if(program.background){worldColor=program.background;$("worldColor").value=worldColor;}
+  if(program.speed!==null){speed=program.speed;$("speed").value=speed;$("speedValue").textContent=speed+" px";}
+  gameEnabled=program.type==="GAME";
   render();
-  showOutput(messages,calcName);
-  log("✓ Compilation successful — "+title);
-  $("status").textContent="✓ BUILD SUCCESSFUL";
+  showOutput(program);
+  consoleLog("Compilation successful.","success");
+  consoleLog("Project type: "+program.type);
+  consoleLog("Commands processed successfully.");
+  setStatus("✓ BUILD SUCCESSFUL");
   sound(700);
- }catch(err){
-  log("Compiler error: "+err.message);
-  $("status").textContent="✕ COMPILATION FAILED";
+ }catch(e){
+  consoleLog(e.message,"error");
+  setStatus("✕ COMPILATION FAILED");
+  const area=$("outputContent");
+  area.innerHTML="";
+  const p=document.createElement("p");p.style.color="#ff8296";
+  p.textContent="Compilation failed. Check the compiler console for details.";
+  area.appendChild(p);
  }
 }
 
-function showOutput(messages,calcName){
- const area=$("outputContent");
- area.innerHTML="";
- const h=document.createElement("div");
- h.className="title-output";
- h.textContent=title;
- area.appendChild(h);
- messages.forEach(m=>{
-  const p=document.createElement("p");p.textContent=m;area.appendChild(p);
- });
- if(Object.keys(memories).length){
-  const ai=document.createElement("div");ai.className="output";
-  ai.innerHTML="<h3>🤖 SM AI ASSISTANT</h3>";
-  const chat=document.createElement("div");chat.className="chat";chat.id="chat";
-  const welcome=document.createElement("div");welcome.className="ai";
-  welcome.textContent="Welcome! Ask me about what I have learned.";
-  chat.appendChild(welcome);
-  const row=document.createElement("div");row.className="chat-row";
-  const input=document.createElement("input");input.placeholder="Ask SM AI...";
-  const button=document.createElement("button");button.className="tool";button.textContent="ASK";
-  const ask=()=>{
-   const q=input.value.trim().toLowerCase();if(!q)return;
-   const u=document.createElement("div");u.className="user";u.textContent=input.value;
-   const a=document.createElement("div");a.className="ai";
-   a.textContent=Object.keys(memories).find(k=>q.includes(k))
-    ?memories[Object.keys(memories).find(k=>q.includes(k))]
-    :"Mahdin hasn't taught me that yet!";
-   chat.append(u,a);chat.scrollTop=chat.scrollHeight;input.value="";
-  };
-  button.onclick=ask;input.onkeydown=e=>{if(e.key==="Enter")ask();};
-  row.append(input,button);ai.append(chat,row);area.appendChild(ai);
+function showOutput(p){
+ const area=$("outputContent");area.innerHTML="";
+ if(p.type==="GAME"){
+  const h=document.createElement("div");h.className="output-title";h.textContent=p.title;area.appendChild(h);
+  p.messages.forEach(msg=>{const el=document.createElement("p");el.textContent=msg;area.appendChild(el);});
+  if(p.aiName||Object.keys(p.memories).length)createAI(area,p.aiName||"SM AI");
+  if(p.calcName)createCalculator(area,p.calcName);
+ }else if(p.type==="CALCULATOR"){
+  createCalculator(area,p.calcName||p.title);
+ }else if(p.type==="AI"){
+  createAI(area,p.aiName||p.title);
+ }else if(p.type==="WEBSITE"){
+  const h=document.createElement("h1");h.textContent=p.heading||p.title;h.style.fontSize="25px";area.appendChild(h);
+  p.texts.forEach(t=>{const el=document.createElement("p");el.textContent=t;area.appendChild(el);});
+  p.inputs.forEach(t=>{const input=document.createElement("input");input.placeholder=t;input.style.cssText="padding:9px;background:#101d30;color:white;border:1px solid #345;border-radius:6px;display:block;margin:8px 0";area.appendChild(input);});
+  p.buttons.forEach(t=>{const b=document.createElement("button");b.className="btn primary";b.textContent=t;b.onclick=()=>alert(t+" clicked!");area.appendChild(b);});
+  p.messages.forEach(t=>{const el=document.createElement("p");el.textContent=t;area.appendChild(el);});
  }
- if(calcName)createCalculator(area,calcName);
 }
+
+function createAI(parent,name){
+ const block=document.createElement("div");block.className="output-area";
+ const h=document.createElement("h3");h.textContent="🤖 "+name;
+ const chat=document.createElement("div");chat.className="ai-chat";
+ const welcome=document.createElement("div");welcome.className="ai-msg bot";welcome.textContent="Hello! Ask me what I have learned.";
+ chat.appendChild(welcome);
+ const row=document.createElement("div");row.className="chat-row";
+ const input=document.createElement("input");input.placeholder="Ask "+name+"...";
+ const button=document.createElement("button");button.className="btn primary";button.textContent="ASK";
+ function ask(){
+  const q=input.value.trim().toLowerCase();if(!q)return;
+  const u=document.createElement("div");u.className="ai-msg user";u.textContent=input.value;
+  const a=document.createElement("div");a.className="ai-msg bot";
+  const key=Object.keys(memories).find(k=>q.includes(k));
+  a.textContent=key?memories[key]:"I haven't learned that yet. Teach me with: Learn: \"question\" -> \"answer\"";
+  chat.append(u,a);chat.scrollTop=chat.scrollHeight;input.value="";
+ }
+ button.onclick=ask;input.onkeydown=e=>{if(e.key==="Enter")ask();};
+ row.append(input,button);block.append(h,chat,row);parent.appendChild(block);
+}
+
 function createCalculator(parent,name){
- const block=document.createElement("div");block.className="output";
+ const block=document.createElement("div");block.className="output-area";
  const h=document.createElement("h3");h.textContent="🧮 "+name;
  const calc=document.createElement("div");calc.className="calc";
  const display=document.createElement("div");display.className="calc-display";display.textContent="0";
  const grid=document.createElement("div");grid.className="calc-grid";
+ let expression="";
  ["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"].forEach(k=>{
   const b=document.createElement("button");b.textContent=k;
   if("/*-+".includes(k))b.className="op";
   b.onclick=()=>{
-   if(k==="C"){calculator="";display.textContent="0";return;}
+   if(k==="C"){expression="";display.textContent="0";return;}
    if(k==="="){
-    try{calculator=safeMath(calculator);display.textContent=calculator;}
-    catch(e){calculator="";display.textContent="ERROR";}
+    try{expression=safeMath(expression);display.textContent=expression;}
+    catch(e){expression="";display.textContent="ERROR";}
     return;
    }
-   calculator+=k;display.textContent=calculator;
+   expression+=k;display.textContent=expression;
   };
   grid.appendChild(b);
  });
  calc.append(display,grid);block.append(h,calc);parent.appendChild(block);
 }
-
-/* SAFE ARITHMETIC CALCULATOR */
-
 function safeMath(input){
- if(!input||!/^[\d+\-*/().\s]+$/.test(input))throw Error("Invalid");
+ if(!input||!/^[\d+\-*/().\s]+$/.test(input))throw Error("Invalid expression");
  const tokens=input.match(/\d*\.?\d+|[()+\-*/]/g);
- if(!tokens||tokens.join("")!==input.replace(/\s/g,""))throw Error("Invalid");
+ if(!tokens||tokens.join("")!==input.replace(/\s/g,""))throw Error("Invalid expression");
  let i=0;
  function primary(){
-  let t=tokens[i++];
-  if(t==="("){let n=add();if(tokens[i++]!==")")throw Error("Bracket");return n;}
+  const t=tokens[i++];
+  if(t==="("){const n=add();if(tokens[i++]!==")")throw Error("Missing bracket");return n;}
   if(t==="-")return -primary();
   if(t==="+")return primary();
-  const n=Number(t);if(!Number.isFinite(n))throw Error("Number");return n;
+  const n=Number(t);if(!Number.isFinite(n))throw Error("Invalid number");return n;
  }
  function mul(){
   let n=primary();
   while(tokens[i]==="*"||tokens[i]==="/"){
-   let op=tokens[i++],v=primary();
-   if(op==="/"&&v===0)throw Error("Zero");
+   const op=tokens[i++],v=primary();
+   if(op==="/"&&v===0)throw Error("Division by zero");
    n=op==="*"?n*v:n/v;
-  }return n;
+  }
+  return n;
  }
  function add(){
   let n=mul();
   while(tokens[i]==="+"||tokens[i]==="-"){
-   let op=tokens[i++],v=mul();n=op==="+"?n+v:n-v;
-  }return n;
+   const op=tokens[i++],v=mul();n=op==="+"?n+v:n-v;
+  }
+  return n;
  }
- let result=add();
- if(i!==tokens.length||!Number.isFinite(result))throw Error("Invalid");
+ const result=add();
+ if(i!==tokens.length||!Number.isFinite(result))throw Error("Invalid expression");
  return String(Number(result.toPrecision(12)));
 }
 
-/* SAVE AND LOAD */
-
-function getProject(){
- return {
-  version:"24.0",
-  title,
-  code:editor.value,
-  player:{name:player.name,x:player.x,y:player.y},
-  objects:objects.filter(o=>o.type!=="image"),
-  worldColor,speed
- };
-}
 function saveProject(){
  try{
-  localStorage.setItem("sm_studio_project",JSON.stringify(getProject()));
-  $("status").textContent="✓ PROJECT SAVED";
-  log("Project saved on this device.");
-  sound(700);
- }catch(e){
-  log("Unable to save project: "+e.message);
- }
+  const data={
+   version:"25.0",code:editor.value,projectName,title,
+   player,objects:objects.filter(o=>o.type!=="image"),
+   worldColor,speed,hp,score
+  };
+  localStorage.setItem("sm_studio_v25",JSON.stringify(data));
+  setStatus("✓ PROJECT SAVED");
+  consoleLog("Project saved on this device.","success");
+ }catch(e){consoleLog("Save failed: "+e.message,"error");}
 }
 function loadProject(){
  try{
-  const raw=localStorage.getItem("sm_studio_project");
+  const raw=localStorage.getItem("sm_studio_v25");
   if(!raw)return false;
   const p=JSON.parse(raw);
-  if(!p||typeof p.code!=="string")return false;
+  if(typeof p.code!=="string")return false;
   editor.value=p.code;
-  player=p.player||player;
+  projectName=p.projectName||"MY_GAME_PROJECT";
+  $("projectName").textContent=projectName;
+  $("projectInput").value=projectName;
   objects=p.objects||[];
   worldColor=p.worldColor||worldColor;
   speed=p.speed||speed;
-  $("speed").value=speed;
-  $("speedValue").textContent=speed+" pixels";
   $("worldColor").value=worldColor;
-  updateNumbers();compile();
+  $("speed").value=speed;
+  $("speedValue").textContent=speed+" px";
+  updateNumbers();
+  compile();
+  consoleLog("Saved project restored.","success");
   return true;
- }catch(e){log("Could not load project.");return false;}
+ }catch(e){consoleLog("Could not load saved project.","error");return false;}
 }
-
-/* EXPORT STANDALONE GAME */
-
 function exportGame(){
- const data={
-  title,player,objects:objects.filter(o=>o.type!=="image"),
-  worldColor,speed
- };
- const html=`<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeHtml(title)}</title>
-<style>
-body{margin:0;background:#07101b;color:white;font-family:Arial;text-align:center}
-h1{color:#20f58a}canvas{width:min(95vw,960px);height:auto;image-rendering:pixelated;border:2px solid #29435c;border-radius:10px}
-.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px}
-button{padding:14px 20px;background:#173653;color:white;border:1px solid #398cff;border-radius:9px;font-weight:bold}
-</style>
-</head>
-<body>
-<h1>${escapeHtml(title)}</h1>
-<p>Use arrow keys, WASD or touch buttons.</p>
-<canvas id="c" width="960" height="540"></canvas>
-<div class="controls">
-<button onclick="move('up')">▲ UP</button>
-<button onclick="move('left')">◀ LEFT</button>
-<button onclick="move('down')">▼ DOWN</button>
-<button onclick="move('right')">RIGHT ▶</button>
-<button onclick="jump()">JUMP ⬆</button>
-</div>
+ try{
+  const data={
+   code:editor.value,player,objects:objects.filter(o=>o.type!=="image"),
+   worldColor,speed,title
+  };
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(title)}</title>
+<style>body{margin:0;background:#09111e;color:white;font-family:Arial;text-align:center}h1{color:#39e69a}canvas{width:min(96vw,960px);height:auto;image-rendering:pixelated;border:2px solid #345;border-radius:10px}.controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:15px}button{padding:12px 17px;background:#173653;color:white;border:1px solid #398cff;border-radius:8px}</style></head><body><h1>${escapeHTML(title)}</h1><p>Arrow keys or WASD to move · Space to jump</p><canvas id="c" width="960" height="540"></canvas><div class="controls"><button onclick="move('up')">▲</button><button onclick="move('left')">◀</button><button onclick="move('down')">▼</button><button onclick="move('right')">▶</button><button onclick="jump()">JUMP</button><button onclick="attack()">ATTACK</button></div>
 <script>
 const data=${JSON.stringify(data)};
 const c=document.getElementById('c'),x=c.getContext('2d');
-let p=data.player,objects=data.objects;
+let p={...data.player},objects=data.objects.map(o=>({...o})),score=0,hp=100;
 function box(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
 function render(){
  box(0,0,960,540,data.worldColor);
- for(let i=0;i<350;i++){
-  let a=(Math.sin(i*127.1)*43758.5)%1;
-  let b=(Math.sin(i*311.7)*43758.5)%1;
-  box(Math.abs(a)*960,Math.abs(b)*540,5,4,'#60a947');
- }
- box(0,430,960,65,'#ad8050');
- box(0,437,960,8,'#d0a16b');
+ for(let i=0;i<350;i++){let a=Math.abs(Math.sin(i*127.1)*43758.5)%1,b=Math.abs(Math.sin(i*311.7)*43758.5)%1;box(a*960,b*540,5,4,'#60a947')}
+ box(0,430,960,65,'#ad8050');box(0,437,960,8,'#d0a16b');
  box(790,25,150,105,'#725139');box(798,33,134,89,'#31a9cf');
- function tree(a,b){
-  box(a+20,b+40,17,48,'#70442b');
-  box(a-4,b,65,48,'#155c31');
-  box(a+5,b-9,49,38,'#237e39');
- }
+ function tree(a,b){box(a+20,b+40,17,48,'#70442b');box(a-4,b,65,48,'#155c31');box(a+5,b-9,49,38,'#237e39')}
  tree(55,55);tree(720,35);tree(30,400);tree(875,405);
  objects.forEach(o=>{
-  if(o.type==='tree')tree(o.x,o.y);
-  if(o.type==='rock'){box(o.x,o.y,38,24,'#707e8b');box(o.x+7,o.y-6,23,9,'#a5b1bc')}
-  if(o.type==='coin'){x.fillStyle='#ffd34c';x.beginPath();x.arc(o.x+10,o.y+10,10,0,7);x.fill()}
-  if(o.type==='enemy'){box(o.x,o.y,30,28,'#7b4cbb');box(o.x+5,o.y+8,5,6,'white');box(o.x+20,o.y+8,5,6,'white')}
+ if(o.type==='tree')tree(o.x,o.y);
+ if(o.type==='rock'){box(o.x,o.y,38,24,'#707e8b');box(o.x+7,o.y-6,23,9,'#a5b1bc')}
+ if(o.type==='coin'){x.fillStyle='#ffd34c';x.beginPath();x.arc(o.x+10,o.y+10,10,0,7);x.fill()}
+ if(o.type==='enemy'){box(o.x,o.y,30,28,'#7b4cbb');box(o.x+5,o.y+8,5,6,'white');box(o.x+20,o.y+8,5,6,'white')}
  });
  let a=p.x,b=p.y;
  box(a+4,b+31,11,10,'#253d68');box(a+18,b+31,11,10,'#253d68');
  box(a+3,b+16,29,19,'#246dc1');box(a+5,b,24,22,'#e9aa79');
  box(a+3,b-5,28,10,'#43271d');box(a+21,b+8,3,4,'#171b28');
  x.fillStyle='white';x.font='bold 18px Arial';x.textAlign='center';x.fillText(p.name,a+16,b-16);
- x.font='bold 16px Arial';x.textAlign='left';x.fillText('HP ♥ 100',20,28);
+ x.textAlign='left';x.fillText('HP ♥ '+hp+'   COINS '+score,20,28);
 }
 function move(d){
  let s=data.speed||20;
  if(d==='up')p.y-=s;if(d==='down')p.y+=s;
  if(d==='left')p.x-=s;if(d==='right')p.x+=s;
- p.x=Math.max(0,Math.min(922,p.x));p.y=Math.max(35,Math.min(495,p.y));render();
+ p.x=Math.max(0,Math.min(922,p.x));p.y=Math.max(35,Math.min(495,p.y));
+ objects=objects.filter(o=>{if(o.type==='coin'&&Math.abs(o.x-p.x)<30&&Math.abs(o.y-p.y)<35){score++;return false}return true});
+ render();
 }
-function jump(){p.y=Math.max(35,p.y-35);render()}
+function jump(){p.y=Math.max(35,p.y-40);render()}
+function attack(){
+ const i=objects.findIndex(o=>o.type==='enemy'&&Math.abs(o.x-p.x)<90&&Math.abs(o.y-p.y)<80);
+ if(i>=0){objects.splice(i,1);score+=5}render();
+}
 document.addEventListener('keydown',e=>{
  const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
  if(k[e.key]){e.preventDefault();move(k[e.key])}
+ if(e.code==='Space')jump();
 });
 render();
-<\\/script>
-</body></html>`;
- const blob=new Blob([html],{type:"text/html;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="SM_STUDIO_GAME.html";
- a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $("status").textContent="✓ GAME EXPORTED";
- log("Standalone game downloaded.");
+<\/script></body></html>`;
+  const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="SM_STUDIO_GAME.html";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  setStatus("✓ GAME EXPORTED");
+  consoleLog("Standalone game exported.","success");
+ }catch(e){consoleLog("Export failed: "+e.message,"error");}
 }
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 }
-
-/* BUTTONS */
 
 $("compile").onclick=compile;
+$("compileSmall").onclick=compile;
+$("navCompile").onclick=compile;
 $("save").onclick=saveProject;
+$("navSave").onclick=saveProject;
 $("export").onclick=exportGame;
+$("navExport").onclick=exportGame;
+$("clearConsole").onclick=()=>$("console").innerHTML="";
+$("formatBtn").onclick=()=>{
+ editor.value=editor.value.split("\n").map(x=>x.trim()).join("\n");
+ updateNumbers();consoleLog("Basic formatting applied.","success");
+};
+$("loadBtn").onclick=()=>{
+ if(!loadProject())consoleLog("No saved project found on this device.","error");
+};
+$("newProject").onclick=()=>{
+ if(!confirm("Start a new project? Unsaved changes will be lost."))return;
+ editor.value=defaultCode;objects=[];projectName="MY_GAME_PROJECT";
+ $("projectName").textContent=projectName;$("projectInput").value=projectName;
+ updateNumbers();compile();
+};
 $("reset").onclick=()=>{
- if(!confirm("Reset your code?"))return;
- editor.value=defaultCode;updateNumbers();compile();
+ if(confirm("Restore the original example code?")){editor.value=defaultCode;updateNumbers();compile();}
 };
 
-/* START */
+const examples={
+ game:`PROJECT: "MY_GAME_PROJECT"
+TYPE: GAME
+Create Title: "SM ADVENTURE"
+Say: "Welcome to the adventure!"
+Spawn Player: "Hero" at 100, 250
+Move Button: "UP" act Hero,up
+Move Button: "DOWN" act Hero,down
+Move Button: "LEFT" act Hero,left
+Move Button: "RIGHT" act Hero,right
+Create Enemy: "Slime" at 500, 250
+Create Coin: "Gold" at 380, 320
+Create Tree: "Oak" at 160, 320
+Create Rock: "Stone" at 260, 390
+BACKGROUND: "#4d9c3d"
+PLAYER_SPEED: 20`,
+ website:`PROJECT: "MY_WEBSITE"
+TYPE: WEBSITE
+Create Title: "MY FIRST WEBSITE"
+HEADING: "Welcome to My Website"
+TEXT: "Created with SM Language."
+TEXT: "This is my first SM project."
+INPUT: "Enter your name"
+BUTTON: "Get Started"
+Say: "Thanks for visiting!"`,
+ calculator:`PROJECT: "MY_CALCULATOR"
+TYPE: CALCULATOR
+Create Title: "SM CALCULATOR"
+Create Calc: "My Calculator"`,
+ ai:`PROJECT: "MY_AI"
+TYPE: AI
+Create Title: "SM AI"
+Create AI: "My Assistant"
+Learn: "hello" -> "Hello! Welcome to my AI assistant."
+Learn: "creator" -> "SM Mahdin Sharker created SM STUDIO."
+Learn: "help" -> "I can answer questions I have learned."`
+};
+document.querySelectorAll("[data-example]").forEach(b=>{
+ b.onclick=()=>{
+  editor.value=examples[b.dataset.example];updateNumbers();compile();
+  consoleLog(b.dataset.example.toUpperCase()+" example loaded.","success");
+ };
+});
 
 if(!loadProject())compile();
-else log("Saved project loaded.");
 render();
 </script>
 </body>
